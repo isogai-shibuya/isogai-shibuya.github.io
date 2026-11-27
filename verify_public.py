@@ -16,6 +16,8 @@ paths = {'/': 'index.html', '/assets/style.css': 'assets/style.css',
          '/assets/cleanup-result.png': 'assets/cleanup-result.png',
          '/assets/isogai-welcome.png': 'assets/isogai-welcome.png',
          '/data/stats.json': 'data/stats.json'}
+paths['/assets/youtube.js'] = 'assets/youtube.js'
+paths['/data/youtube.json'] = 'data/youtube.json'
 for attempt in range(12):
     try:
         for url_path, file_path in paths.items():
@@ -29,8 +31,10 @@ for attempt in range(12):
             if url_path == '/':
                 assert 'あなたの声を、'.encode() in data
                 assert b'class="hero"' in data
-            if url_path.endswith('.json'):
+            if url_path == '/data/stats.json':
                 assert json.loads(data)['version'] == 1
+            if url_path == '/data/youtube.json':
+                assert json.loads(data)['videoId']
             print('PASS public content:', url_path, flush=True)
         print('Verified live homepage, styles, photos, profile, works and stats JSON.', flush=True)
         break

@@ -3,8 +3,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 concurrency:
@@ -19,6 +21,17 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: actions/configure-pages@v5
+      - name: Refresh latest official YouTube video
+        run: python refresh_youtube.py
+      - name: Save confirmed video metadata
+        run: |
+          git add dist/data/youtube.json
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Update latest official YouTube video'
+            git push origin HEAD:main
+          fi
       - name: Verify website output
         run: python verify.py
       - uses: actions/upload-pages-artifact@v4
