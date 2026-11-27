@@ -81,6 +81,7 @@ message=top('MESSAGE','あなたの声を、渋谷の未来に。','現場の声
 page('/message/','渋谷への思い',message,active='渋谷への思い')
 
 profile=top('PROFILE','いそがい将徳について','まちづくりの仕事と地域活動で培った経験を、渋谷へ。')+'''<section class="content"><div class="wrap"><div class="profilelayout"><img class="portrait" src="/assets/isogai-portrait.jpg" width="600" height="800" alt="磯貝将徳の顔写真"><div><span class="en">MASANORI ISOGAI</span><h2>磯貝 将徳<br><small style="font-size:16px;font-weight:500">いそがい まさのり</small></h2><p>1995年生まれ。5歳の頃から渋谷区で育つ。生命保険会社で支社業務や人事部の労務管理を経験し、その後、まちづくりの仕事へ。</p><p>地域の企画・運営や清掃活動、教育に関わる取り組みなど、さまざまな現場で人の声を聞き、関係する人たちと実行できる方法を考えてきました。</p><dl class="profiledata"><dt>生年月日</dt><dd>1995年5月18日</dd><dt>学びの場</dt><dd>渋谷同胞幼稚園、渋谷区立加計塚小学校、高輪中学校・高等学校、早稲田大学商学部</dd><dt>仕事</dt><dd>まちづくり・エリアマネジメント、教育に関わる取り組み</dd><dt>大切にすること</dt><dd>現場の声を聞き、課題を整理し、実行できる形にすること。</dd></dl><a class="textlink" href="/works/">これまでの仕事・地域活動</a></div></div><div class="reading"><h2>これまでの歩み</h2><ol class="timeline"><li><b>2015年</b><span>渋谷区の成人式実行委員長を務める。</span></li><li><b>2018年</b><span>早稲田大学商学部を卒業。日本生命保険相互会社に入社。支社業務と人事部の労務管理を経験。</span></li><li><b>2022年</b><span>清掃活動「ひとりできれいにプロジェクト」を始める。地域との共催や「拾う会議」の企画へ。</span></li><li><b>2023年</b><span>クオルエリアマネジメント株式会社に入社。地域のイベント運営や情報発信に携わる。</span></li><li><b>2024年</b><span>中高生のキャリア支援に取り組むミラッソ株式会社の設立に参画。</span></li></ol><h2>自分に見えていない不便を知る。</h2><p>利き腕を骨折したとき、普段は気にも留めなかったドアの重さや、ドアノブの形による使いにくさを感じました。同じ街でも、置かれた状況によって見える課題は違います。自分の経験だけで判断せず、困っている方の話を聞く姿勢を大切にしたいと考えています。</p></div></div></section>'''
+profile=profile.replace('<div class="reading"><h2>これまでの歩み', '<figure class="welcome-photo"><img src="/assets/isogai-welcome.png" alt="水色のネクタイ姿で両手を広げる磯貝将徳" width="1536" height="1024" loading="lazy"></figure><div class="reading"><h2>これまでの歩み')
 page('/profile/','プロフィール',profile,active='プロフィール')
 
 works=top('EXPERIENCE','これまでの仕事・地域活動','地域で、職場で。人の思いを聞き、実行できる形をつくる経験を重ねてきました。')+'<section class="content"><div class="wrap">'
@@ -88,7 +89,8 @@ for id_,kind,title,paras in [
  ('cleanup','connection','ごみ拾いから、街の課題を話し合う場へ。',[('取り組み','「ひとりできれいにプロジェクト」と名付け、出勤前の清掃活動を始めました。地域との協働にも取り組み、恵比寿新聞との共催イベントや、ごみ拾い後に街の課題を話し合う「拾う会議」を企画・実施しました。'),('私が大切にしてきたこと','きれいにする活動をきっかけに、地域の方と出会い、話を聞くこと。参加する人が街のことを考え、自分にできる関わり方を見つける入口をつくることです。')]),
  ('information','living','複雑な労務手続きを、分かりやすい案内に。',[('取り組み','前職の人事部では、職制によって手続きが一部異なり、事務負担や間違いが生じやすいという課題がありました。私は専用の社内案内サイトを提案し、推進役として公開まで進めました。'),('私の担当','担当分野が異なるメンバーと、情報の形式をそろえて整理。進捗の確認やフォローを行い、予定していたスケジュールで公開しました。')]),
  ('community','challenge','地域の企画を、準備と調整から支える。',[('取り組み','北渋フェスティバルなどの地域活動や、まちづくりの仕事に関わってきました。北渋の準備資料では、ステージ構成や出演者、機材など、開催に必要な情報を整理しています。'),('区政に生かしたいこと','地域で何かを実現するとき、企画に加えて、関係者との調整や段取りが欠かせません。活動する人たちの声を聞き、無理なく続けられる方法を考える経験を、地域を支える仕組みづくりに生かしたいと考えています。')])]:
- works+=f'<article class="workdetail" id="{id_}"><div class="artvisual">{art(kind)}</div><div><h2>{title}</h2>'+''.join(f'<h3>{a}</h3><p>{b}</p>' for a,b in paras)+'</div></article>'
+ visual = '<figure class="activity-photo"><img src="/assets/cleanup-working.png" alt="トングと袋を使ってごみを拾う磯貝将徳" width="394" height="603" loading="lazy"><figcaption>地域での清掃活動</figcaption></figure>' if id_=='cleanup' else art(kind)
+ works+=f'<article class="workdetail" id="{id_}"><div class="artvisual">{visual}</div><div><h2>{title}</h2>'+''.join(f'<h3>{a}</h3><p>{b}</p>' for a,b in paras)+'</div></article>'
 works+='<p class="statusnote">これまでの本人資料を基にまとめた掲載原稿案です。組織全体の成果と本人の担当範囲、写真・年月等は公開前に確認します。</p></div></section>'
 page('/works/','これまでの仕事・地域活動',works,active='取り組み')
 
@@ -134,6 +136,7 @@ pillars=[('暮らし続けられる。',['住まい、子育て、働き方、�
 for a,sections in zip(ARTICLES,[cleanup,information,pillars]):
  toc='<div class="toc"><b>この記事の内容</b><ol>'+''.join(f'<li><a href="#section-{i}">{title}</a></li>' for i,(title,_) in enumerate(sections,1))+'</ol></div>'
  body=top('JOURNAL',a['title'])+f'<article class="content"><div class="wrap reading"><div class="articlemeta"><span class="tag">{a["category"]}</span><time class="date" datetime="2026-11-27">原稿作成：2026.11.27</time><span class="site-notice">公開前の掲載原稿案</span></div><p class="summary">{a["summary"]}</p>'+toc
+ if a['slug']=='from-cleanup-to-dialogue':body+='<figure class="article-photo"><img src="/assets/cleanup-result.png" alt="清掃活動で集めたごみの袋を持つ磯貝将徳" width="583" height="567" loading="lazy"><figcaption>ひとりできれいにプロジェクトでの清掃活動</figcaption></figure>'
  for i,(title,paras) in enumerate(sections,1):body+=f'<section><h2 id="section-{i}">{title}</h2>'+''.join('<p>'+p+'</p>' for p in paras)+'</section>'
  body+=f'<div class="articlefooter"><p class="small">文：磯貝将徳のこれまでの本人資料・会話を基に作成した原稿案。掲載前に本人が内容を確認します。活動の新たな開催や成果を報告する記事ではありません。</p><button class="btn light" data-copy-url>この記事のURLをコピー</button><div class="article-related"><h3>あわせて読む</h3>'+''.join(f'<a href="/journal/{b["slug"]}/">{b["title"]}</a>' for b in ARTICLES if b!=a)+f'</div><a class="btn" href="/contact/">ご意見を届ける</a></div></div></article>'
  page('/journal/'+a['slug']+'/',a['title'],body,a['summary'],active='記事・活動報告')
