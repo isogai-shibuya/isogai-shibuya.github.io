@@ -58,3 +58,7 @@ Other/静的サイトとしてリポジトリを接続し、Production Branchを
 `node --test tests/stats.test.cjs`
 
 `python verify.py`
+
+## YouTube最新動画
+
+トップページは dist/data/youtube.json を実行時に読み、最新動画を埋め込みます。GitHub Actionsがmainへのpush・手動実行・毎時17分（UTC）のスケジュールで公式フィードを確認します。予約実行はGitHub側で遅れる場合があります。APIキーは不要です。取得失敗時は最後に確認できた動画を維持します。stats.jsonは変更しません。
