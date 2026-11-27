@@ -1,0 +1,11 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const {model,format,updated}=require('../dist/assets/stats.js');
+const sample=JSON.parse(fs.readFileSync(__dirname+'/../dist/data/stats.json','utf8'));
+test('version 1 sample and unknown additions',()=>{const data=model({...sample,newField:'allowed'});assert.equal(data.street.sessions,sample.street.sessions);assert.equal(data.voices.items[0].text,sample.voices.items[0].text);assert.equal(data.door.visited,sample.door.visited)});
+test('empty arrays and missing sections are supported',()=>{const data=model({version:1,street:{weekly:[],topPlaces:[]},door:{byChome:[]},voices:{items:[],byCategory:[]}});assert.deepEqual(data.street.weekly,[]);assert.equal(data.door.visited,null);assert.deepEqual(data.voices.items,[])});
+test('non numeric metrics do not become zero or HTML',()=>{const data=model({version:1,street:{sessions:'99',hours:Infinity,talks:-3},door:{visited:0}});assert.equal(data.street.sessions,null);assert.equal(data.street.hours,null);assert.equal(data.street.talks,null);assert.equal(data.door.visited,0);assert.equal(format(null),'—')});
+test('voices are newest first and strings remain plain data',()=>{const payload='<img src=x onerror=alert(1)>';const data=model({version:1,voices:{items:[{date:'2026-11-01',text:'older'},{date:'2026-11-27',text:payload,cat:'<script>',source:'unexpected',status:'unexpected'}]}});assert.equal(data.voices.items[0].text,payload);assert.equal(data.voices.items[0].source,'');assert.equal(data.voices.items[0].status,'確認中');const code=fs.readFileSync(__dirname+'/../dist/assets/stats.js','utf8');assert.equal(/innerHTML|insertAdjacentHTML/.test(code),false)});
+test('updatedAt is displayed in Japan time',()=>{assert.equal(updated('2026-11-27T14:00:00Z'),'最終更新：2026年11月27日 23:00');assert.equal(updated('bad'),'更新日時は準備中です')});
+test('unknown version fails safely instead of silently misreading',()=>{assert.throws(()=>model({version:2}),/Unsupported/)});

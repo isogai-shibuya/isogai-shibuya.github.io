@@ -1,0 +1,6 @@
+.sites-local/
+*.tar
+*.zip
+node_modules/
+qa/
+__pycache__/

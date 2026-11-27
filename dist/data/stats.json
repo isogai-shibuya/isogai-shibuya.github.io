@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-27T23:00:00+09:00",
+  "street": {
+    "sessions": 10,
+    "hours": 24.0,
+    "talks": 15,
+    "topPlaces": [ { "place": "代々木上原・西口", "count": 3 } ],
+    "weekly": [ { "weekStart": "2026-11-16", "sessions": 10, "hours": 24.0, "talks": 15 } ]
+  },
+  "door": {
+    "visited": 30,
+    "talked": 10,
+    "byChome": [ { "chome": "上原二丁目", "visited": 30, "talked": 10 } ]
+  },
+  "voices": {
+    "total": 23,
+    "byCategory": [ { "cat": "まちづくり・交通", "count": 5 } ],
+    "items": [
+      { "date": "2026-11-22", "cat": "環境・公園", "area": "上原二丁目", "source": "戸別",
+        "text": "ごみの個別回収をしてほしい", "status": "調べ中" }
+    ]
+  }
+}

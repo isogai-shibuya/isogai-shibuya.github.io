@@ -1,0 +1,8 @@
+[build]
+  publish = "dist"
+
+[[headers]]
+  for = "/data/stats.json"
+  [headers.values]
+    Cache-Control = "no-store, max-age=0"
+    X-Content-Type-Options = "nosniff"

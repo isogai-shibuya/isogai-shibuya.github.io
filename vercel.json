@@ -1,0 +1,6 @@
+{
+  "outputDirectory": "dist",
+  "headers": [
+    {"source":"/data/stats.json","headers":[{"key":"Cache-Control","value":"no-store, max-age=0"}]}
+  ]
+}
